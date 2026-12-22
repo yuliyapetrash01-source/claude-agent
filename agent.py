@@ -3,6 +3,7 @@ import argparse
 import os
 import sys
 
+import news
 from jokes import random_joke
 from tools import TOOLS, run_tool
 
@@ -19,6 +20,8 @@ HELP = """Команды:
   /tools   список инструментов агента
   /model   показать текущую модель (/model <имя> чтобы сменить)
   /joke    случайный анекдот
+  /news    сводка новостей Bloomberg за 24 часа на русском
+  /headlines  заголовки Bloomberg за 24 часа (без перевода, ключ API не нужен)
   /reset   очистить историю диалога
   /exit    выйти (также /quit или Ctrl+D)"""
 
@@ -84,6 +87,17 @@ def chat(client, model):
                 print_tools()
             elif cmd == "/joke":
                 print(random_joke())
+            elif cmd == "/news":
+                print("Загружаю новости Bloomberg...")
+                try:
+                    print(news.news_digest(client, model))
+                except Exception as e:
+                    print(f"Ошибка: {e}")
+            elif cmd == "/headlines":
+                items, errors = news.collect()
+                print(news.format_headlines(items) or "Новостей за 24 часа не найдено.")
+                if errors:
+                    print("Ошибки загрузки: " + "; ".join(errors))
             elif cmd == "/reset":
                 messages = []
                 print("История очищена.")
@@ -111,7 +125,16 @@ def main():
     parser.add_argument("--model", default=DEFAULT_MODEL, help="модель Claude")
     parser.add_argument("--list-tools", action="store_true", help="показать инструменты и выйти")
     parser.add_argument("--joke", action="store_true", help="вывести случайный анекдот и выйти")
+    parser.add_argument("--news", action="store_true", help="сводка новостей Bloomberg за 24 часа на русском")
+    parser.add_argument("--headlines", action="store_true", help="заголовки Bloomberg за 24 часа (без ключа API)")
     args = parser.parse_args()
+
+    if args.headlines:
+        items, errors = news.collect()
+        print(news.format_headlines(items) or "Новостей за 24 часа не найдено.")
+        if errors:
+            print("Ошибки загрузки: " + "; ".join(errors), file=sys.stderr)
+        return 0
 
     if args.joke:
         print(random_joke())
@@ -128,6 +151,10 @@ def main():
     import anthropic  # импорт здесь, чтобы --list-tools работал без установки SDK
 
     client = anthropic.Anthropic()
+
+    if args.news:
+        print(news.news_digest(client, args.model))
+        return 0
 
     if args.once:
         print(run_turn(client, [{"role": "user", "content": args.once}], model=args.model, on_tool=log_tool))
