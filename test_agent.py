@@ -104,6 +104,8 @@ class NewsTests(unittest.TestCase):
         self.assertIn("Fed holds rates steady", captured["messages"][0]["content"])
         self.assertNotIn("Old story", captured["messages"][0]["content"])
         self.assertIn("русском", captured["system"])
+        self.assertIn("разделы", captured["system"])
+        self.assertIn("Источники", captured["system"])
 
     def test_digest_empty(self):
         out = news.news_digest(None, "m", fetch=lambda u: "<rss><channel/></rss>", now=NOW)
