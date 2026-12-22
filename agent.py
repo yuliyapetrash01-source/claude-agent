@@ -3,6 +3,7 @@ import argparse
 import os
 import sys
 
+from jokes import random_joke
 from tools import TOOLS, run_tool
 
 DEFAULT_MODEL = os.getenv("CLAUDE_MODEL", "claude-sonnet-5-5")
@@ -17,6 +18,7 @@ HELP = """Команды:
   /help    показать эту справку
   /tools   список инструментов агента
   /model   показать текущую модель (/model <имя> чтобы сменить)
+  /joke    случайный анекдот
   /reset   очистить историю диалога
   /exit    выйти (также /quit или Ctrl+D)"""
 
@@ -80,6 +82,8 @@ def chat(client, model):
                 print(HELP)
             elif cmd == "/tools":
                 print_tools()
+            elif cmd == "/joke":
+                print(random_joke())
             elif cmd == "/reset":
                 messages = []
                 print("История очищена.")
@@ -106,7 +110,12 @@ def main():
     parser.add_argument("--once", metavar="PROMPT", help="выполнить один запрос и выйти")
     parser.add_argument("--model", default=DEFAULT_MODEL, help="модель Claude")
     parser.add_argument("--list-tools", action="store_true", help="показать инструменты и выйти")
+    parser.add_argument("--joke", action="store_true", help="вывести случайный анекдот и выйти")
     args = parser.parse_args()
+
+    if args.joke:
+        print(random_joke())
+        return 0
 
     if args.list_tools:
         print_tools()

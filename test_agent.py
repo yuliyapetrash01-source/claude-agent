@@ -5,6 +5,7 @@ from types import SimpleNamespace
 
 os.environ["AGENT_WORKDIR"] = tempfile.mkdtemp()
 
+import jokes  # noqa: E402
 import tools  # noqa: E402
 from agent import run_turn  # noqa: E402
 
@@ -30,6 +31,16 @@ class ToolTests(unittest.TestCase):
 
     def test_unknown_tool(self):
         self.assertIn("неизвестный", tools.run_tool("nope", {}))
+
+
+class JokeTests(unittest.TestCase):
+    def test_jokes_not_empty_and_unique(self):
+        self.assertGreater(len(jokes.JOKES), 0)
+        self.assertEqual(len(jokes.JOKES), len(set(jokes.JOKES)))
+
+    def test_random_joke(self):
+        for _ in range(20):
+            self.assertIn(jokes.random_joke(), jokes.JOKES)
 
 
 class FakeClient:

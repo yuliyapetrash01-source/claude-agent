@@ -1,4 +1,4 @@
-.PHONY: install run once tools test clean
+.PHONY: install run once tools joke test clean
 
 install:
 	python3 -m pip install -r requirements.txt
@@ -11,6 +11,9 @@ once:
 
 tools:
 	python3 agent.py --list-tools
+
+joke:
+	python3 agent.py --joke
 
 test:
 	python3 -m unittest -v
