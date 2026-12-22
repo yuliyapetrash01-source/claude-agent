@@ -10,10 +10,12 @@ import urllib.request
 import xml.etree.ElementTree as ET
 
 FEEDS = {
-    "Рынки": "https://feeds.bloomberg.com/markets/news.rss",
-    "Бизнес": "https://feeds.bloomberg.com/business/news.rss",
-    "Политика": "https://feeds.bloomberg.com/politics/news.rss",
-    "Технологии": "https://feeds.bloomberg.com/technology/news.rss",
+    "Главное": "https://www.bloomberg.com/feeds/news.rss",
+    "Рынки": "https://www.bloomberg.com/feeds/markets/news.rss",
+    "Экономика": "https://www.bloomberg.com/feeds/economics/news.rss",
+    "Бизнес": "https://www.bloomberg.com/feeds/business/news.rss",
+    "Политика": "https://www.bloomberg.com/feeds/politics/news.rss",
+    "Технологии": "https://www.bloomberg.com/feeds/technology/news.rss",
 }
 USER_AGENT = "Mozilla/5.0 (compatible; claude-agent/1.0)"
 TIMEOUT = 15
